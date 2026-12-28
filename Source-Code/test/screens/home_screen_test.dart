@@ -62,7 +62,7 @@ void main() {
       expect(find.text('Welcome back, Alex'), findsOneWidget);
       expect(find.text('Quick Actions'), findsOneWidget);
       expect(find.text('Book Service'), findsOneWidget);
-      expect(find.text('National ID Renewal'), findsOneWidget);
+      expect(find.text('Aadhaar Card Services'), findsOneWidget);
 
       final publicChip = find.widgetWithText(ChoiceChip, 'Public Services');
       await tester.ensureVisible(publicChip);
@@ -71,7 +71,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Civic Issue Report'), findsOneWidget);
-      expect(find.text('National ID Renewal'), findsNothing);
+      expect(find.text('Aadhaar Card Services'), findsNothing);
     },
   );
 

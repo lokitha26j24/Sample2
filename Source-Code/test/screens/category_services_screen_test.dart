@@ -47,6 +47,6 @@ void main() {
     expect(find.byType(CategoryServicesScreen), findsOneWidget);
     expect(find.text('Housing Support Scheme'), findsOneWidget);
     expect(find.text('Student Grant Application'), findsOneWidget);
-    expect(find.text('National ID Renewal'), findsNothing);
+    expect(find.text('Aadhaar Card Services'), findsNothing);
   });
 }
