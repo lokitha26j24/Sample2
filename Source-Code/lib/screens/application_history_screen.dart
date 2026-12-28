@@ -33,9 +33,9 @@ class _ApplicationHistoryScreenState extends State<ApplicationHistoryScreen> {
   }
 
   Future<List<ServiceApplication>> _loadHistory() async {
-    final all = await _repository.fetchApplications();
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
     final currentUser = scope?.notifier?.authService.currentUser;
+    final all = await _repository.fetchApplications();
     if (currentUser == null) {
       return all;
     }
