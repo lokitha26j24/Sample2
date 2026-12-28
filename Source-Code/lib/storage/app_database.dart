@@ -7,8 +7,9 @@ class AppDatabase {
       _databaseFactory = databaseFactory;
 
   static const String _defaultDbName = 'servora.db';
-  static const int _schemaVersion = 1;
+  static const int _schemaVersion = 2;
   static const String usersTable = 'users';
+  static const String sessionsTable = 'sessions';
 
   final String? _databasePath;
   final DatabaseFactory? _databaseFactory;
@@ -33,6 +34,7 @@ class AppDatabase {
       options: OpenDatabaseOptions(
         version: _schemaVersion,
         onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
       ),
     );
   }
@@ -47,6 +49,24 @@ class AppDatabase {
         phone TEXT NOT NULL,
         password_salt TEXT NOT NULL,
         password_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    ''');
+    await _createSessionsTable(db);
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await _createSessionsTable(db);
+    }
+  }
+
+  Future<void> _createSessionsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $sessionsTable (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        token TEXT NOT NULL UNIQUE,
         created_at TEXT NOT NULL
       )
     ''');
