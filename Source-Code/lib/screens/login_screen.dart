@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../providers/app_scope.dart';
+import '../services/authentication_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/app_constants.dart';
 import '../utils/validators.dart';
@@ -28,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _login() {
+  Future<void> _login() async {
     FocusScope.of(context).unfocus();
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) {
@@ -38,14 +40,32 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    setState(() {
-      _errorMessage = null;
-    });
+    try {
+      await AppScope.of(context).authService.login(
+        username: _usernameController.text,
+        password: _passwordController.text,
+      );
 
-    Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
-      (Route<dynamic> route) => false,
-    );
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _errorMessage = null;
+      });
+
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+        (Route<dynamic> route) => false,
+      );
+    } on AuthException catch (error) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _errorMessage = error.message;
+      });
+    }
   }
 
   void _openForgotPassword() {

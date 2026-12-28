@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../providers/app_scope.dart';
+import '../services/authentication_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/app_constants.dart';
 import '../utils/validators.dart';
@@ -37,7 +39,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     FocusScope.of(context).unfocus();
     final isValid = _formKey.currentState?.validate() ?? false;
 
@@ -49,18 +51,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    setState(() {
-      _isSuccess = true;
-      _statusMessage =
-          'Account created successfully for ${_fullNameController.text.trim()}.';
-    });
+    try {
+      final user = await AppScope.of(context).authService.register(
+        fullName: _fullNameController.text,
+        username: _usernameController.text,
+        email: _emailController.text,
+        phone: _phoneController.text,
+        password: _passwordController.text,
+      );
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Welcome to ${AppConstants.appName}!'),
-        backgroundColor: AppColors.success,
-      ),
-    );
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _isSuccess = true;
+        _statusMessage = 'Account created successfully for ${user.fullName}.';
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Welcome to ${AppConstants.appName}!'),
+          backgroundColor: AppColors.success,
+        ),
+      );
+    } on AuthException catch (error) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _isSuccess = false;
+        _statusMessage = error.message;
+      });
+    }
   }
 
   @override
