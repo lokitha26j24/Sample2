@@ -43,6 +43,7 @@ void main() {
 
     expect(find.byType(WelcomeScreen), findsOneWidget);
     expect(find.text('Welcome to ${AppConstants.appName}'), findsOneWidget);
-    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('Register'), findsOneWidget);
   });
 }
