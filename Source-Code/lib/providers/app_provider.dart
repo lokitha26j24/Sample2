@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 
 import '../models/booking.dart';
 import '../models/service_item.dart';
+import '../repositories/user_repository.dart';
 import '../services/authentication_service.dart';
 import '../services/booking_service.dart';
 import '../services/service_catalog_service.dart';
-import '../storage/local_storage.dart';
 
 class AppProvider extends ChangeNotifier {
   AppProvider({
@@ -15,7 +15,7 @@ class AppProvider extends ChangeNotifier {
   }) : _catalogService = catalogService,
        _bookingService = bookingService,
        authService =
-           authService ?? AuthenticationService(InMemoryLocalStorage());
+           authService ?? AuthenticationService(InMemoryUserRepository());
 
   final ServiceCatalogService _catalogService;
   final BookingService _bookingService;

@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import '../models/user_account.dart';
-import '../storage/local_storage.dart';
+import '../repositories/user_repository.dart';
+import '../utils/password_hasher.dart';
 
 class AuthException implements Exception {
   const AuthException(this.message);
@@ -13,11 +12,9 @@ class AuthException implements Exception {
 }
 
 class AuthenticationService {
-  AuthenticationService(this._storage);
+  AuthenticationService(this._userRepository);
 
-  static const String _usersKey = 'servora_users';
-
-  final LocalStorage _storage;
+  final UserRepository _userRepository;
   UserAccount? _currentUser;
 
   UserAccount? get currentUser => _currentUser;
@@ -29,44 +26,51 @@ class AuthenticationService {
     required String phone,
     required String password,
   }) async {
-    final normalizedUsername = username.trim().toLowerCase();
+    final trimmedName = fullName.trim();
+    final trimmedUsername = username.trim();
     final normalizedEmail = email.trim().toLowerCase();
+    final trimmedPhone = phone.trim();
 
-    if (fullName.trim().isEmpty ||
-        normalizedUsername.isEmpty ||
+    if (trimmedName.isEmpty ||
+        trimmedUsername.isEmpty ||
         normalizedEmail.isEmpty ||
-        phone.trim().isEmpty ||
+        trimmedPhone.isEmpty ||
         password.isEmpty) {
       throw const AuthException('All registration fields are required.');
     }
 
-    final users = await _loadUsers();
-
-    final duplicateUsername = users.any(
-      (UserAccount user) => user.username.toLowerCase() == normalizedUsername,
+    final existingByUsername = await _userRepository.findByUsername(
+      trimmedUsername,
     );
-    if (duplicateUsername) {
+    if (existingByUsername != null) {
       throw const AuthException('Username is already taken.');
     }
 
-    final duplicateEmail = users.any(
-      (UserAccount user) => user.email.toLowerCase() == normalizedEmail,
-    );
-    if (duplicateEmail) {
+    final existingByEmail = await _userRepository.findByEmail(normalizedEmail);
+    if (existingByEmail != null) {
       throw const AuthException('Email address is already registered.');
     }
 
+    final salt = PasswordHasher.generateSalt();
+    final passwordHash = PasswordHasher.hashPassword(password, salt);
+
     final newUser = UserAccount(
       id: 'usr_${DateTime.now().microsecondsSinceEpoch}',
-      fullName: fullName.trim(),
-      username: username.trim(),
+      fullName: trimmedName,
+      username: trimmedUsername,
       email: normalizedEmail,
-      phone: phone.trim(),
-      passwordHash: _hashPassword(password),
+      phone: trimmedPhone,
+      passwordSalt: salt,
+      passwordHash: passwordHash,
+      createdAt: DateTime.now().toUtc(),
     );
 
-    users.add(newUser);
-    await _saveUsers(users);
+    try {
+      await _userRepository.createUser(newUser);
+    } on DuplicateUserException catch (error) {
+      throw AuthException(error.message);
+    }
+
     _currentUser = newUser;
     return newUser;
   }
@@ -75,58 +79,30 @@ class AuthenticationService {
     required String username,
     required String password,
   }) async {
-    final normalizedUsername = username.trim().toLowerCase();
+    final normalizedUsername = username.trim();
     if (normalizedUsername.isEmpty || password.isEmpty) {
       throw const AuthException('Username and password are required.');
     }
 
-    final users = await _loadUsers();
-    final passwordHash = _hashPassword(password);
-
-    for (final user in users) {
-      if (user.username.toLowerCase() == normalizedUsername &&
-          user.passwordHash == passwordHash) {
-        _currentUser = user;
-        return user;
-      }
+    final user = await _userRepository.findByUsername(normalizedUsername);
+    if (user == null) {
+      throw const AuthException('Invalid username or password.');
     }
 
-    throw const AuthException('Invalid username or password.');
+    final isValid = PasswordHasher.verifyPassword(
+      password: password,
+      salt: user.passwordSalt,
+      expectedHash: user.passwordHash,
+    );
+    if (!isValid) {
+      throw const AuthException('Invalid username or password.');
+    }
+
+    _currentUser = user;
+    return user;
   }
 
   void logout() {
     _currentUser = null;
-  }
-
-  Future<List<UserAccount>> _loadUsers() async {
-    final raw = await _storage.read(_usersKey);
-    if (raw == null || raw.isEmpty) {
-      return <UserAccount>[];
-    }
-
-    final decoded = jsonDecode(raw) as List<dynamic>;
-    return decoded
-        .map(
-          (dynamic item) => UserAccount.fromJson(item as Map<String, dynamic>),
-        )
-        .toList();
-  }
-
-  Future<void> _saveUsers(List<UserAccount> users) async {
-    final encoded = jsonEncode(
-      users.map((UserAccount user) => user.toJson()).toList(),
-    );
-    await _storage.write(_usersKey, encoded);
-  }
-
-  /// Deterministic local digest for offline demo authentication.
-  String _hashPassword(String password) {
-    final bytes = utf8.encode('servora::$password');
-    var hash = 0x811c9dc5;
-    for (final byte in bytes) {
-      hash ^= byte;
-      hash = (hash * 0x01000193) & 0xffffffff;
-    }
-    return hash.toRadixString(16).padLeft(8, '0');
   }
 }

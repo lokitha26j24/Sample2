@@ -4,10 +4,12 @@ import 'providers/app_provider.dart';
 import 'providers/app_scope.dart';
 import 'repositories/booking_repository.dart';
 import 'repositories/service_repository.dart';
+import 'repositories/user_repository.dart';
 import 'screens/splash_screen.dart';
 import 'services/authentication_service.dart';
 import 'services/booking_service.dart';
 import 'services/service_catalog_service.dart';
+import 'storage/app_database.dart';
 import 'storage/local_storage.dart';
 import 'theme/app_theme.dart';
 import 'utils/app_constants.dart';
@@ -24,6 +26,7 @@ class ServoraApp extends StatefulWidget {
 class _ServoraAppState extends State<ServoraApp> {
   late final AppProvider _provider;
   late final bool _ownsProvider;
+  AppDatabase? _appDatabase;
 
   @override
   void initState() {
@@ -33,11 +36,16 @@ class _ServoraAppState extends State<ServoraApp> {
       _ownsProvider = false;
     } else {
       final storage = InMemoryLocalStorage();
+      final appDatabase = AppDatabase();
+      _appDatabase = appDatabase;
+
       final catalogService = ServiceCatalogService(
         LocalServiceRepository(storage),
       );
       final bookingService = BookingService(LocalBookingRepository(storage));
-      final authService = AuthenticationService(storage);
+      final authService = AuthenticationService(
+        SqliteUserRepository(appDatabase),
+      );
       _provider = AppProvider(
         catalogService: catalogService,
         bookingService: bookingService,
@@ -53,6 +61,7 @@ class _ServoraAppState extends State<ServoraApp> {
     if (_ownsProvider) {
       _provider.dispose();
     }
+    _appDatabase?.close();
     super.dispose();
   }
 
