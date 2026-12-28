@@ -61,4 +61,39 @@ class ServiceApplication {
       submittedAt: DateTime.parse(json['submittedAt'] as String),
     );
   }
+
+  Map<String, Object?> toDbMap() {
+    return <String, Object?>{
+      'id': id,
+      'service_id': serviceId,
+      'service_title': serviceTitle,
+      'category': category,
+      'applicant_name': applicantName,
+      'email': email,
+      'phone': phone,
+      'address': address,
+      'notes': notes,
+      'status': status.name,
+      'submitted_at': submittedAt.toIso8601String(),
+    };
+  }
+
+  factory ServiceApplication.fromDbMap(Map<String, Object?> map) {
+    return ServiceApplication(
+      id: map['id'] as String,
+      serviceId: map['service_id'] as String,
+      serviceTitle: map['service_title'] as String,
+      category: map['category'] as String,
+      applicantName: map['applicant_name'] as String,
+      email: map['email'] as String,
+      phone: map['phone'] as String,
+      address: map['address'] as String,
+      notes: map['notes'] as String? ?? '',
+      status: ApplicationStatus.values.firstWhere(
+        (ApplicationStatus s) => s.name == map['status'],
+        orElse: () => ApplicationStatus.submitted,
+      ),
+      submittedAt: DateTime.parse(map['submitted_at'] as String),
+    );
+  }
 }

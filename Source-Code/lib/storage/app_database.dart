@@ -7,9 +7,10 @@ class AppDatabase {
       _databaseFactory = databaseFactory;
 
   static const String _defaultDbName = 'servora.db';
-  static const int _schemaVersion = 2;
+  static const int _schemaVersion = 3;
   static const String usersTable = 'users';
   static const String sessionsTable = 'sessions';
+  static const String applicationsTable = 'applications';
 
   final String? _databasePath;
   final DatabaseFactory? _databaseFactory;
@@ -53,12 +54,34 @@ class AppDatabase {
       )
     ''');
     await _createSessionsTable(db);
+    await _createApplicationsTable(db);
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
       await _createSessionsTable(db);
     }
+    if (oldVersion < 3) {
+      await _createApplicationsTable(db);
+    }
+  }
+
+  Future<void> _createApplicationsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $applicationsTable (
+        id TEXT PRIMARY KEY,
+        service_id TEXT NOT NULL,
+        service_title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        applicant_name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        address TEXT NOT NULL,
+        notes TEXT NOT NULL,
+        status TEXT NOT NULL,
+        submitted_at TEXT NOT NULL
+      )
+    ''');
   }
 
   Future<void> _createSessionsTable(Database db) async {
