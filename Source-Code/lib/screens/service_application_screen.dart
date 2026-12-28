@@ -7,6 +7,7 @@ import '../storage/local_storage.dart';
 import '../theme/app_colors.dart';
 import '../widgets/responsive_container.dart';
 import '../widgets/service_application_form.dart';
+import 'application_confirmation_screen.dart';
 
 class ServiceApplicationScreen extends StatefulWidget {
   const ServiceApplicationScreen({
@@ -49,9 +50,11 @@ class _ServiceApplicationScreenState extends State<ServiceApplicationScreen> {
       return;
     }
 
-    setState(() {
-      _submittedApplication = application;
-    });
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => ApplicationConfirmationScreen(application: application),
+      ),
+    );
   }
 
   @override
