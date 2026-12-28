@@ -11,6 +11,7 @@ import 'services/booking_service.dart';
 import 'services/service_catalog_service.dart';
 import 'storage/app_database.dart';
 import 'storage/local_storage.dart';
+import 'storage/session_storage.dart';
 import 'theme/app_theme.dart';
 import 'utils/app_constants.dart';
 
@@ -45,6 +46,7 @@ class _ServoraAppState extends State<ServoraApp> {
       final bookingService = BookingService(LocalBookingRepository(storage));
       final authService = AuthenticationService(
         SqliteUserRepository(appDatabase),
+        sessionStorage: SqliteSessionStorage(appDatabase),
       );
       _provider = AppProvider(
         catalogService: catalogService,
