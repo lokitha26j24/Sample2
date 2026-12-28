@@ -8,6 +8,19 @@ class ServiceItem {
     required this.durationMinutes,
     this.rating = 4.5,
     this.iconName = 'account_balance',
+    this.eligibility = const <String>[
+      'Resident citizen with valid identity proof.',
+    ],
+    this.requiredDocuments = const <String>[
+      'Valid government-issued photo ID.',
+      'Proof of current residential address.',
+    ],
+    this.procedureSteps = const <String>[
+      'Fill out the online application form.',
+      'Upload or verify required supporting documents.',
+      'Submit the application and track status.',
+    ],
+    this.officialUrl = 'https://www.india.gov.in',
   });
 
   final String id;
@@ -18,6 +31,10 @@ class ServiceItem {
   final int durationMinutes;
   final double rating;
   final String iconName;
+  final List<String> eligibility;
+  final List<String> requiredDocuments;
+  final List<String> procedureSteps;
+  final String officialUrl;
 
   ServiceItem copyWith({
     String? id,
