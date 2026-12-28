@@ -10,5 +10,8 @@ void main() {
 
     expect(find.text(AppConstants.appName), findsAtLeastNWidgets(1));
     expect(find.text(AppConstants.appTagline), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
   });
 }
