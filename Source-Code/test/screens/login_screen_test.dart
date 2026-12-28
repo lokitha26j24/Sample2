@@ -54,10 +54,51 @@ void main() {
     expect(find.text('Reset your password'), findsOneWidget);
   });
 
-  testWidgets('LoginScreen navigates to HomeScreen on valid login', (
+  testWidgets('LoginScreen shows error on invalid credentials', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(buildTestApp());
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Username'),
+      'unknown_user',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Password'),
+      'WrongPass1!',
+    );
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Invalid username or password.'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
+  });
+
+  testWidgets('LoginScreen navigates to HomeScreen on valid login', (
+    WidgetTester tester,
+  ) async {
+    final storage = InMemoryLocalStorage();
+    final provider = AppProvider(
+      catalogService: ServiceCatalogService(LocalServiceRepository(storage)),
+      bookingService: BookingService(LocalBookingRepository(storage)),
+    );
+    await provider.authService.register(
+      fullName: 'Alex Citizen',
+      username: 'alex_citizen',
+      email: 'alex@example.com',
+      phone: '5551234567',
+      password: 'StrongPass1!',
+    );
+
+    await tester.pumpWidget(
+      AppScope(
+        provider: provider,
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const LoginScreen(),
+        ),
+      ),
+    );
 
     await tester.enterText(
       find.widgetWithText(TextFormField, 'Username'),

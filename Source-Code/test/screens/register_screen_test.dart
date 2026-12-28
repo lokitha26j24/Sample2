@@ -1,13 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:servora/providers/app_provider.dart';
+import 'package:servora/providers/app_scope.dart';
+import 'package:servora/repositories/booking_repository.dart';
+import 'package:servora/repositories/service_repository.dart';
 import 'package:servora/screens/register_screen.dart';
+import 'package:servora/services/authentication_service.dart';
+import 'package:servora/services/booking_service.dart';
+import 'package:servora/services/service_catalog_service.dart';
+import 'package:servora/storage/local_storage.dart';
 import 'package:servora/theme/app_theme.dart';
 
 void main() {
   Widget buildTestApp() {
-    return MaterialApp(
-      theme: AppTheme.lightTheme,
-      home: const RegisterScreen(),
+    final storage = InMemoryLocalStorage();
+    final provider = AppProvider(
+      catalogService: ServiceCatalogService(LocalServiceRepository(storage)),
+      bookingService: BookingService(LocalBookingRepository(storage)),
+      authService: AuthenticationService(storage),
+    );
+
+    return AppScope(
+      provider: provider,
+      child: MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const RegisterScreen(),
+      ),
     );
   }
 
