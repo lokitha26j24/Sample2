@@ -13,6 +13,7 @@ import '../widgets/responsive_container.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_card.dart';
 import 'category_services_screen.dart';
+import 'service_details_screen.dart';
 import 'welcome_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -262,7 +263,11 @@ class HomeScreen extends StatelessWidget {
   Widget _buildServiceCard(BuildContext context, ServiceItem service) {
     return ServiceCard(
       service: service,
-      onTap: () => _showActionMessage(context, service.title),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ServiceDetailsScreen(service: service),
+        ),
+      ),
     );
   }
 }

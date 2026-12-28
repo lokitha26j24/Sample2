@@ -5,6 +5,7 @@ import '../providers/app_scope.dart';
 import '../utils/responsive.dart';
 import '../widgets/responsive_container.dart';
 import '../widgets/service_card.dart';
+import 'service_details_screen.dart';
 
 class CategoryServicesScreen extends StatelessWidget {
   const CategoryServicesScreen({super.key, required this.category});
@@ -53,7 +54,15 @@ class CategoryServicesScreen extends StatelessWidget {
                         ),
                     itemCount: services.length,
                     itemBuilder: (BuildContext context, int index) {
-                      return ServiceCard(service: services[index]);
+                      return ServiceCard(
+                        service: services[index],
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                ServiceDetailsScreen(service: services[index]),
+                          ),
+                        ),
+                      );
                     },
                   )
                 else
@@ -63,7 +72,15 @@ class CategoryServicesScreen extends StatelessWidget {
                     itemCount: services.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (BuildContext context, int index) {
-                      return ServiceCard(service: services[index]);
+                      return ServiceCard(
+                        service: services[index],
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                ServiceDetailsScreen(service: services[index]),
+                          ),
+                        ),
+                      );
                     },
                   ),
               ],
