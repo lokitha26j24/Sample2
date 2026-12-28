@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'data/default_services.dart';
 import 'providers/app_provider.dart';
 import 'providers/app_scope.dart';
 import 'repositories/booking_repository.dart';
@@ -54,7 +55,9 @@ class _ServoraAppState extends State<ServoraApp> {
         authService: authService,
       );
       _ownsProvider = true;
-      _provider.initialize();
+      catalogService.seedIfEmpty(DefaultServices.items).then((_) {
+        _provider.initialize();
+      });
     }
   }
 
