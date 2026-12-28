@@ -16,6 +16,8 @@ import 'application_history_screen.dart';
 import 'application_tracking_screen.dart';
 import 'category_services_screen.dart';
 import 'community_screen.dart';
+import 'global_search_screen.dart';
+import 'notifications_screen.dart';
 import 'profile_screen.dart';
 import 'service_details_screen.dart';
 import 'welcome_screen.dart';
@@ -65,6 +67,24 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(AppConstants.appName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.search_rounded),
+            tooltip: 'Search Services',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const GlobalSearchScreen(),
+              ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.notifications_outlined),
+            tooltip: 'Notifications',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const NotificationsScreen(),
+              ),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.forum_outlined),
             tooltip: 'Community',
