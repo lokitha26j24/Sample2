@@ -16,6 +16,7 @@ import 'application_history_screen.dart';
 import 'application_tracking_screen.dart';
 import 'category_services_screen.dart';
 import 'community_screen.dart';
+import 'profile_screen.dart';
 import 'service_details_screen.dart';
 import 'welcome_screen.dart';
 
@@ -78,6 +79,13 @@ class HomeScreen extends StatelessWidget {
               MaterialPageRoute<void>(
                 builder: (_) => const ApplicationHistoryScreen(),
               ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.person_outline_rounded),
+            tooltip: 'Profile',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
             ),
           ),
           IconButton(
