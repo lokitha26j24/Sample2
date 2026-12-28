@@ -5,6 +5,7 @@ import 'providers/app_scope.dart';
 import 'repositories/booking_repository.dart';
 import 'repositories/service_repository.dart';
 import 'screens/splash_screen.dart';
+import 'services/authentication_service.dart';
 import 'services/booking_service.dart';
 import 'services/service_catalog_service.dart';
 import 'storage/local_storage.dart';
@@ -36,9 +37,11 @@ class _ServoraAppState extends State<ServoraApp> {
         LocalServiceRepository(storage),
       );
       final bookingService = BookingService(LocalBookingRepository(storage));
+      final authService = AuthenticationService(storage);
       _provider = AppProvider(
         catalogService: catalogService,
         bookingService: bookingService,
+        authService: authService,
       );
       _ownsProvider = true;
       _provider.initialize();

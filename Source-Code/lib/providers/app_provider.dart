@@ -2,18 +2,24 @@ import 'package:flutter/foundation.dart';
 
 import '../models/booking.dart';
 import '../models/service_item.dart';
+import '../services/authentication_service.dart';
 import '../services/booking_service.dart';
 import '../services/service_catalog_service.dart';
+import '../storage/local_storage.dart';
 
 class AppProvider extends ChangeNotifier {
   AppProvider({
     required ServiceCatalogService catalogService,
     required BookingService bookingService,
+    AuthenticationService? authService,
   }) : _catalogService = catalogService,
-       _bookingService = bookingService;
+       _bookingService = bookingService,
+       authService =
+           authService ?? AuthenticationService(InMemoryLocalStorage());
 
   final ServiceCatalogService _catalogService;
   final BookingService _bookingService;
+  final AuthenticationService authService;
 
   List<ServiceItem> _services = <ServiceItem>[];
   List<Booking> _bookings = <Booking>[];
