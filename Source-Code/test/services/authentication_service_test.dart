@@ -35,7 +35,7 @@ void main() {
     expect(user.passwordHash, isNot(equals(rawPassword)));
     expect(authService.currentUser?.id, user.id);
 
-    authService.logout();
+    await authService.logout();
     expect(authService.currentUser, isNull);
 
     final loggedIn = await authService.login(
