@@ -49,7 +49,7 @@ class CategoryServicesScreen extends StatelessWidget {
                           crossAxisCount: 2,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
-                          mainAxisExtent: 196,
+                          mainAxisExtent: 210,
                         ),
                     itemCount: services.length,
                     itemBuilder: (BuildContext context, int index) {
