@@ -5,7 +5,9 @@ class UserAccount {
     required this.username,
     required this.email,
     required this.phone,
+    required this.passwordSalt,
     required this.passwordHash,
+    this.createdAt,
   });
 
   final String id;
@@ -13,7 +15,9 @@ class UserAccount {
   final String username;
   final String email;
   final String phone;
+  final String passwordSalt;
   final String passwordHash;
+  final DateTime? createdAt;
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
@@ -22,18 +26,50 @@ class UserAccount {
       'username': username,
       'email': email,
       'phone': phone,
+      'passwordSalt': passwordSalt,
       'passwordHash': passwordHash,
+      'createdAt': createdAt?.toIso8601String(),
     };
   }
 
   factory UserAccount.fromJson(Map<String, dynamic> json) {
+    final createdAtRaw = json['createdAt'] as String?;
     return UserAccount(
       id: json['id'] as String,
       fullName: json['fullName'] as String,
       username: json['username'] as String,
       email: json['email'] as String,
       phone: json['phone'] as String,
+      passwordSalt: json['passwordSalt'] as String,
       passwordHash: json['passwordHash'] as String,
+      createdAt: createdAtRaw != null ? DateTime.parse(createdAtRaw) : null,
+    );
+  }
+
+  Map<String, Object?> toDbMap() {
+    return <String, Object?>{
+      'id': id,
+      'full_name': fullName,
+      'username': username,
+      'email': email,
+      'phone': phone,
+      'password_salt': passwordSalt,
+      'password_hash': passwordHash,
+      'created_at': (createdAt ?? DateTime.now().toUtc()).toIso8601String(),
+    };
+  }
+
+  factory UserAccount.fromDbMap(Map<String, Object?> map) {
+    final createdAtRaw = map['created_at'] as String?;
+    return UserAccount(
+      id: map['id'] as String,
+      fullName: map['full_name'] as String,
+      username: map['username'] as String,
+      email: map['email'] as String,
+      phone: map['phone'] as String,
+      passwordSalt: map['password_salt'] as String,
+      passwordHash: map['password_hash'] as String,
+      createdAt: createdAtRaw != null ? DateTime.parse(createdAtRaw) : null,
     );
   }
 }
