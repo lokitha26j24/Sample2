@@ -17,6 +17,7 @@ abstract class UserRepository {
   Future<UserAccount?> findByUsername(String username);
   Future<UserAccount?> findByEmail(String email);
   Future<void> createUser(UserAccount user);
+  Future<void> updateUser(UserAccount user);
   Future<List<UserAccount>> fetchAllUsers();
 }
 
@@ -94,6 +95,28 @@ class SqliteUserRepository implements UserRepository {
   }
 
   @override
+  Future<void> updateUser(UserAccount user) async {
+    final db = await _appDatabase.database;
+    try {
+      await db.update(
+        AppDatabase.usersTable,
+        user.toDbMap(),
+        where: 'id = ?',
+        whereArgs: <Object?>[user.id],
+        conflictAlgorithm: ConflictAlgorithm.abort,
+      );
+    } on DatabaseException catch (error) {
+      final message = error.toString().toLowerCase();
+      if (message.contains('unique') || error.isUniqueConstraintError()) {
+        throw const DuplicateUserException(
+          'Email address is already registered.',
+        );
+      }
+      rethrow;
+    }
+  }
+
+  @override
   Future<List<UserAccount>> fetchAllUsers() async {
     final db = await _appDatabase.database;
     final rows = await db.query(
@@ -150,6 +173,21 @@ class InMemoryUserRepository implements UserRepository {
       );
     }
     _users.add(user);
+  }
+
+  @override
+  Future<void> updateUser(UserAccount user) async {
+    final existingByEmail = await findByEmail(user.email);
+    if (existingByEmail != null && existingByEmail.id != user.id) {
+      throw const DuplicateUserException(
+        'Email address is already registered.',
+      );
+    }
+
+    final index = _users.indexWhere((UserAccount u) => u.id == user.id);
+    if (index != -1) {
+      _users[index] = user;
+    }
   }
 
   @override

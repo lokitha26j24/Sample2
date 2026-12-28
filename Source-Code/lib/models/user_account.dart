@@ -19,6 +19,28 @@ class UserAccount {
   final String passwordHash;
   final DateTime? createdAt;
 
+  UserAccount copyWith({
+    String? id,
+    String? fullName,
+    String? username,
+    String? email,
+    String? phone,
+    String? passwordSalt,
+    String? passwordHash,
+    DateTime? createdAt,
+  }) {
+    return UserAccount(
+      id: id ?? this.id,
+      fullName: fullName ?? this.fullName,
+      username: username ?? this.username,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      passwordSalt: passwordSalt ?? this.passwordSalt,
+      passwordHash: passwordHash ?? this.passwordHash,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'id': id,
