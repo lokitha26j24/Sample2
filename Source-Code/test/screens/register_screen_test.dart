@@ -73,4 +73,28 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'RegisterScreen toggles password and confirm password independently',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(buildTestApp());
+
+      expect(find.byTooltip('Show password'), findsNWidgets(2));
+      expect(find.byTooltip('Hide password'), findsNothing);
+
+      // Toggle only the first password field
+      await tester.tap(find.byTooltip('Show password').first);
+      await tester.pump();
+
+      expect(find.byTooltip('Hide password'), findsOneWidget);
+      expect(find.byTooltip('Show password'), findsOneWidget);
+
+      // Toggle the confirm password field as well
+      await tester.tap(find.byTooltip('Show password').first);
+      await tester.pump();
+
+      expect(find.byTooltip('Hide password'), findsNWidgets(2));
+      expect(find.byTooltip('Show password'), findsNothing);
+    },
+  );
 }
