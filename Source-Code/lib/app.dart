@@ -4,7 +4,7 @@ import 'providers/app_provider.dart';
 import 'providers/app_scope.dart';
 import 'repositories/booking_repository.dart';
 import 'repositories/service_repository.dart';
-import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/booking_service.dart';
 import 'services/service_catalog_service.dart';
 import 'storage/local_storage.dart';
@@ -61,7 +61,7 @@ class _ServoraAppState extends State<ServoraApp> {
         title: AppConstants.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
-        home: const HomeScreen(),
+        home: const SplashScreen(),
       ),
     );
   }
