@@ -7,6 +7,7 @@ class ServiceItem {
     required this.price,
     required this.durationMinutes,
     this.rating = 4.5,
+    this.iconName = 'account_balance',
   });
 
   final String id;
@@ -16,6 +17,7 @@ class ServiceItem {
   final double price;
   final int durationMinutes;
   final double rating;
+  final String iconName;
 
   ServiceItem copyWith({
     String? id,
@@ -25,6 +27,7 @@ class ServiceItem {
     double? price,
     int? durationMinutes,
     double? rating,
+    String? iconName,
   }) {
     return ServiceItem(
       id: id ?? this.id,
@@ -34,6 +37,7 @@ class ServiceItem {
       price: price ?? this.price,
       durationMinutes: durationMinutes ?? this.durationMinutes,
       rating: rating ?? this.rating,
+      iconName: iconName ?? this.iconName,
     );
   }
 
@@ -46,6 +50,7 @@ class ServiceItem {
       'price': price,
       'durationMinutes': durationMinutes,
       'rating': rating,
+      'iconName': iconName,
     };
   }
 
@@ -58,6 +63,7 @@ class ServiceItem {
       price: (json['price'] as num).toDouble(),
       durationMinutes: json['durationMinutes'] as int,
       rating: (json['rating'] as num?)?.toDouble() ?? 4.5,
+      iconName: json['iconName'] as String? ?? 'account_balance',
     );
   }
 }

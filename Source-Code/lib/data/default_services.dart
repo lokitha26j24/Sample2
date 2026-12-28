@@ -10,13 +10,13 @@ class DefaultServices {
     ServiceCategory(
       id: 'identity',
       title: 'Identity Services',
-      description: 'ID cards, verification, and address updates.',
+      description: 'Aadhaar, PAN, Voter ID, and verification.',
       icon: Icons.badge_rounded,
     ),
     ServiceCategory(
       id: 'certificates',
       title: 'Certificates',
-      description: 'Birth, marriage, and residency certificates.',
+      description: 'Birth, income, and residency certificates.',
       icon: Icons.description_rounded,
     ),
     ServiceCategory(
@@ -35,23 +35,34 @@ class DefaultServices {
 
   static const List<ServiceItem> items = <ServiceItem>[
     ServiceItem(
-      id: 'gov_id_renewal',
-      title: 'National ID Renewal',
+      id: 'gov_aadhaar',
+      title: 'Aadhaar Card Services',
       category: 'Identity Services',
-      description:
-          'Renew your citizen identification card online or in-office.',
-      price: 15.0,
+      description: 'Enroll, update address, or download your Aadhaar card.',
+      price: 0.0,
       durationMinutes: 20,
-      rating: 4.8,
+      rating: 4.9,
+      iconName: 'badge',
     ),
     ServiceItem(
-      id: 'gov_address_update',
-      title: 'Address Verification Update',
+      id: 'gov_pan',
+      title: 'PAN Card Services',
       category: 'Identity Services',
-      description: 'Update your official residential address on record.',
+      description: 'Apply for a new PAN card or request profile corrections.',
+      price: 12.0,
+      durationMinutes: 25,
+      rating: 4.8,
+      iconName: 'credit_card',
+    ),
+    ServiceItem(
+      id: 'gov_voter_id',
+      title: 'Voter ID Services',
+      category: 'Identity Services',
+      description: 'Register as a voter or update electoral roll details.',
       price: 0.0,
-      durationMinutes: 15,
+      durationMinutes: 20,
       rating: 4.7,
+      iconName: 'how_to_vote',
     ),
     ServiceItem(
       id: 'gov_birth_cert',
@@ -61,6 +72,17 @@ class DefaultServices {
       price: 10.0,
       durationMinutes: 15,
       rating: 4.7,
+      iconName: 'description',
+    ),
+    ServiceItem(
+      id: 'gov_income_cert',
+      title: 'Income Certificate',
+      category: 'Certificates',
+      description: 'Apply for an official income verification certificate.',
+      price: 5.0,
+      durationMinutes: 20,
+      rating: 4.6,
+      iconName: 'description',
     ),
     ServiceItem(
       id: 'gov_residency_cert',
@@ -70,6 +92,7 @@ class DefaultServices {
       price: 8.0,
       durationMinutes: 20,
       rating: 4.6,
+      iconName: 'home_work',
     ),
     ServiceItem(
       id: 'gov_welfare_housing',
@@ -79,6 +102,7 @@ class DefaultServices {
       price: 0.0,
       durationMinutes: 30,
       rating: 4.8,
+      iconName: 'volunteer_activism',
     ),
     ServiceItem(
       id: 'gov_welfare_education',
@@ -88,6 +112,7 @@ class DefaultServices {
       price: 0.0,
       durationMinutes: 25,
       rating: 4.7,
+      iconName: 'school',
     ),
     ServiceItem(
       id: 'gov_driver_license',
@@ -97,6 +122,7 @@ class DefaultServices {
       price: 35.0,
       durationMinutes: 30,
       rating: 4.6,
+      iconName: 'directions_car',
     ),
     ServiceItem(
       id: 'gov_utility_support',
@@ -106,6 +132,7 @@ class DefaultServices {
       price: 0.0,
       durationMinutes: 10,
       rating: 4.9,
+      iconName: 'support_agent',
     ),
   ];
 }
