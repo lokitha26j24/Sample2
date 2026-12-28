@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../data/default_services.dart';
+import '../models/service_category.dart';
 import '../models/service_item.dart';
 import '../providers/app_scope.dart';
 import '../theme/app_colors.dart';
 import '../utils/app_constants.dart';
 import '../utils/responsive.dart';
+import '../widgets/category_card.dart';
 import '../widgets/quick_action_card.dart';
 import '../widgets/responsive_container.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_card.dart';
+import 'category_services_screen.dart';
 import 'welcome_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -23,6 +27,14 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const WelcomeScreen()),
       (Route<dynamic> route) => false,
+    );
+  }
+
+  void _openCategory(BuildContext context, ServiceCategory category) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryServicesScreen(category: category),
+      ),
     );
   }
 
@@ -150,6 +162,29 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 const SectionHeader(title: 'Categories'),
                 const SizedBox(height: 12),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: isWide ? 4 : 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    mainAxisExtent: 148,
+                  ),
+                  itemCount: DefaultServices.categories.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    final category = DefaultServices.categories[index];
+                    final count = provider.services
+                        .where((s) => s.category == category.title)
+                        .length;
+                    return CategoryCard(
+                      category: category,
+                      serviceCount: count,
+                      onTap: () => _openCategory(context, category),
+                    );
+                  },
+                ),
+                const SizedBox(height: 16),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
