@@ -123,6 +123,47 @@ class AuthenticationService {
     return user;
   }
 
+  Future<UserAccount> updateProfile({
+    required String fullName,
+    required String email,
+    required String phone,
+  }) async {
+    final current = _currentUser;
+    if (current == null) {
+      throw const AuthException('No active user session found.');
+    }
+
+    final trimmedName = fullName.trim();
+    final normalizedEmail = email.trim().toLowerCase();
+    final trimmedPhone = phone.trim();
+
+    if (trimmedName.isEmpty ||
+        normalizedEmail.isEmpty ||
+        trimmedPhone.isEmpty) {
+      throw const AuthException('Full name, email, and phone are required.');
+    }
+
+    final existingByEmail = await _userRepository.findByEmail(normalizedEmail);
+    if (existingByEmail != null && existingByEmail.id != current.id) {
+      throw const AuthException('Email address is already registered.');
+    }
+
+    final updated = current.copyWith(
+      fullName: trimmedName,
+      email: normalizedEmail,
+      phone: trimmedPhone,
+    );
+
+    try {
+      await _userRepository.updateUser(updated);
+    } on DuplicateUserException catch (error) {
+      throw AuthException(error.message);
+    }
+
+    _currentUser = updated;
+    return updated;
+  }
+
   Future<void> logout() async {
     _currentUser = null;
     await _sessionStorage.clearSession();
