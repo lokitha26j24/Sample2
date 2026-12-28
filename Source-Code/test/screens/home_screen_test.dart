@@ -64,10 +64,10 @@ void main() {
       expect(find.text('Book Service'), findsOneWidget);
       expect(find.text('National ID Renewal'), findsOneWidget);
 
-      final civicChip = find.widgetWithText(ChoiceChip, 'Civic Support');
-      await tester.ensureVisible(civicChip);
+      final publicChip = find.widgetWithText(ChoiceChip, 'Public Services');
+      await tester.ensureVisible(publicChip);
       await tester.pumpAndSettle();
-      await tester.tap(civicChip);
+      await tester.tap(publicChip);
       await tester.pumpAndSettle();
 
       expect(find.text('Civic Issue Report'), findsOneWidget);
