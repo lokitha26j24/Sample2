@@ -3,15 +3,20 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../utils/app_constants.dart';
 import '../widgets/responsive_container.dart';
-import 'home_screen.dart';
+import 'login_screen.dart';
+import 'register_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
-  void _openHome(BuildContext context) {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
-    );
+  void _openLogin(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const LoginScreen()));
+  }
+
+  void _openRegister(BuildContext context) {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const RegisterScreen()));
   }
 
   @override
@@ -80,8 +85,13 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const Spacer(),
               ElevatedButton(
-                onPressed: () => _openHome(context),
-                child: const Text('Get Started'),
+                onPressed: () => _openLogin(context),
+                child: const Text('Login'),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => _openRegister(context),
+                child: const Text('Register'),
               ),
               const SizedBox(height: 12),
             ],
