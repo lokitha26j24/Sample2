@@ -4,6 +4,7 @@ import 'package:servora/providers/app_provider.dart';
 import 'package:servora/providers/app_scope.dart';
 import 'package:servora/repositories/booking_repository.dart';
 import 'package:servora/repositories/service_repository.dart';
+import 'package:servora/repositories/user_repository.dart';
 import 'package:servora/screens/register_screen.dart';
 import 'package:servora/services/authentication_service.dart';
 import 'package:servora/services/booking_service.dart';
@@ -17,7 +18,7 @@ void main() {
     final provider = AppProvider(
       catalogService: ServiceCatalogService(LocalServiceRepository(storage)),
       bookingService: BookingService(LocalBookingRepository(storage)),
-      authService: AuthenticationService(storage),
+      authService: AuthenticationService(InMemoryUserRepository()),
     );
 
     return AppScope(
