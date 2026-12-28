@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../models/service_item.dart';
 import '../theme/app_colors.dart';
 import '../widgets/responsive_container.dart';
+import 'application_guide_screen.dart';
 import 'service_application_screen.dart';
 
 class ServiceDetailsScreen extends StatelessWidget {
@@ -122,6 +123,17 @@ class ServiceDetailsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          ApplicationGuideScreen(initialService: service),
+                    ),
+                  ),
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: const Text('View Application Guide'),
+                ),
+                const SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: () => _openApplication(context),
                   child: const Text('Apply Now'),
