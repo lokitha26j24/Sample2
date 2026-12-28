@@ -13,6 +13,7 @@ class DuplicateUserException implements Exception {
 }
 
 abstract class UserRepository {
+  Future<UserAccount?> findById(String id);
   Future<UserAccount?> findByUsername(String username);
   Future<UserAccount?> findByEmail(String email);
   Future<void> createUser(UserAccount user);
@@ -23,6 +24,21 @@ class SqliteUserRepository implements UserRepository {
   SqliteUserRepository(this._appDatabase);
 
   final AppDatabase _appDatabase;
+
+  @override
+  Future<UserAccount?> findById(String id) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      AppDatabase.usersTable,
+      where: 'id = ?',
+      whereArgs: <Object?>[id],
+      limit: 1,
+    );
+    if (rows.isEmpty) {
+      return null;
+    }
+    return UserAccount.fromDbMap(rows.first);
+  }
 
   @override
   Future<UserAccount?> findByUsername(String username) async {
@@ -90,6 +106,16 @@ class SqliteUserRepository implements UserRepository {
 
 class InMemoryUserRepository implements UserRepository {
   final List<UserAccount> _users = <UserAccount>[];
+
+  @override
+  Future<UserAccount?> findById(String id) async {
+    for (final user in _users) {
+      if (user.id == id) {
+        return user;
+      }
+    }
+    return null;
+  }
 
   @override
   Future<UserAccount?> findByUsername(String username) async {
