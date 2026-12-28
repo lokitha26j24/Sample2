@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../providers/app_scope.dart';
 import '../theme/app_colors.dart';
 import '../utils/app_constants.dart';
+import 'home_screen.dart';
 import 'welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -44,17 +46,32 @@ class _SplashScreenState extends State<SplashScreen>
     _navigationTimer = Timer(widget.displayDuration, _navigateToNext);
   }
 
-  void _navigateToNext() {
+  Future<void> _navigateToNext() async {
     if (!mounted) {
       return;
     }
 
-    final target = widget.nextScreen ?? const WelcomeScreen();
+    Widget target;
+    if (widget.nextScreen != null) {
+      target = widget.nextScreen!;
+    } else {
+      final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
+      final restoredUser = scope?.notifier != null
+          ? await scope!.notifier!.authService.restoreSession()
+          : null;
+      if (!mounted) {
+        return;
+      }
+      target = restoredUser != null
+          ? const HomeScreen()
+          : const WelcomeScreen();
+    }
+
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 450),
-        pageBuilder: (_, __, ___) => target,
-        transitionsBuilder: (_, Animation<double> animation, __, Widget child) {
+        pageBuilder: (_, _, _) => target,
+        transitionsBuilder: (_, Animation<double> animation, _, Widget child) {
           return FadeTransition(opacity: animation, child: child);
         },
       ),

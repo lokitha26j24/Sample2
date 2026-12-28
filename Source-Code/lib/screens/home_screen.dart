@@ -5,9 +5,22 @@ import '../utils/app_constants.dart';
 import '../widgets/responsive_container.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_card.dart';
+import 'welcome_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
+
+  Future<void> _logout(BuildContext context) async {
+    final provider = AppScope.of(context);
+    await provider.authService.logout();
+    if (!context.mounted) {
+      return;
+    }
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const WelcomeScreen()),
+      (Route<dynamic> route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +29,16 @@ class HomeScreen extends StatelessWidget {
     final services = provider.filteredServices;
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppConstants.appName)),
+      appBar: AppBar(
+        title: const Text(AppConstants.appName),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout_rounded),
+            tooltip: 'Logout',
+            onPressed: () => _logout(context),
+          ),
+        ],
+      ),
       body: ResponsiveContainer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +91,7 @@ class HomeScreen extends StatelessWidget {
                     )
                   : ListView.separated(
                       itemCount: services.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
                       itemBuilder: (BuildContext context, int index) {
                         return ServiceCard(service: services[index]);
                       },
