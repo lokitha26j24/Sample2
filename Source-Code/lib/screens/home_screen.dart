@@ -15,6 +15,7 @@ import '../widgets/service_card.dart';
 import 'application_history_screen.dart';
 import 'application_tracking_screen.dart';
 import 'category_services_screen.dart';
+import 'community_screen.dart';
 import 'service_details_screen.dart';
 import 'welcome_screen.dart';
 
@@ -63,6 +64,13 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(AppConstants.appName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.forum_outlined),
+            tooltip: 'Community',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CommunityScreen()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.history_rounded),
             tooltip: 'Application History',
