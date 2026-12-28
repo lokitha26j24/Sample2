@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:servora/screens/register_screen.dart';
+import 'package:servora/theme/app_theme.dart';
+
+void main() {
+  Widget buildTestApp() {
+    return MaterialApp(
+      theme: AppTheme.lightTheme,
+      home: const RegisterScreen(),
+    );
+  }
+
+  testWidgets('RegisterScreen shows validation errors for empty submit', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(buildTestApp());
+
+    await tester.ensureVisible(find.text('Create Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create Account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Full name is required.'), findsOneWidget);
+    expect(find.text('Username is required.'), findsOneWidget);
+    expect(find.text('Email is required.'), findsOneWidget);
+    expect(find.text('Phone number is required.'), findsOneWidget);
+    expect(find.text('Password is required.'), findsOneWidget);
+    expect(find.text('Please confirm your password.'), findsOneWidget);
+    expect(
+      find.text('Please fix the highlighted errors and try again.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('RegisterScreen shows success message for valid form', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(buildTestApp());
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Full Name'),
+      'Alex Citizen',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Username'),
+      'alex_citizen',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Email'),
+      'alex@example.com',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Phone'),
+      '5551234567',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Password'),
+      'StrongPass1!',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Confirm Password'),
+      'StrongPass1!',
+    );
+
+    await tester.ensureVisible(find.text('Create Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create Account'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Account created successfully for Alex Citizen.'),
+      findsOneWidget,
+    );
+  });
+}
