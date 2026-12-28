@@ -12,6 +12,7 @@ import '../widgets/quick_action_card.dart';
 import '../widgets/responsive_container.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_card.dart';
+import 'application_tracking_screen.dart';
 import 'category_services_screen.dart';
 import 'service_details_screen.dart';
 import 'welcome_screen.dart';
@@ -138,8 +139,11 @@ class HomeScreen extends StatelessWidget {
                       child: QuickActionCard(
                         icon: Icons.track_changes_rounded,
                         label: 'Track Request',
-                        onTap: () =>
-                            _showActionMessage(context, 'Track Request'),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ApplicationTrackingScreen(),
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
