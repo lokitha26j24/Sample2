@@ -12,6 +12,7 @@ import '../widgets/quick_action_card.dart';
 import '../widgets/responsive_container.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_card.dart';
+import 'application_history_screen.dart';
 import 'application_tracking_screen.dart';
 import 'category_services_screen.dart';
 import 'service_details_screen.dart';
@@ -62,6 +63,15 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(AppConstants.appName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.history_rounded),
+            tooltip: 'Application History',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ApplicationHistoryScreen(),
+              ),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.logout_rounded),
             tooltip: 'Logout',
