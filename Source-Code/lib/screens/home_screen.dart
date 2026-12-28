@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../providers/app_scope.dart';
 import '../utils/app_constants.dart';
+import '../widgets/responsive_container.dart';
 import '../widgets/section_header.dart';
 import '../widgets/service_card.dart';
 
@@ -16,8 +17,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text(AppConstants.appName)),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
+      body: ResponsiveContainer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

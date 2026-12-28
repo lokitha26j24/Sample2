@@ -8,6 +8,7 @@ import 'screens/home_screen.dart';
 import 'services/booking_service.dart';
 import 'services/service_catalog_service.dart';
 import 'storage/local_storage.dart';
+import 'theme/app_theme.dart';
 import 'utils/app_constants.dart';
 
 class ServoraApp extends StatefulWidget {
@@ -59,10 +60,7 @@ class _ServoraAppState extends State<ServoraApp> {
       child: MaterialApp(
         title: AppConstants.appName,
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-          useMaterial3: true,
-        ),
+        theme: AppTheme.lightTheme,
         home: const HomeScreen(),
       ),
     );
